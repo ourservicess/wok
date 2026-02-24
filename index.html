@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial Wok - Premium Chinese Cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Premium Global Setup --- */
+        :root {
+            --primary-red: #ff0e0e;
+            --dark-red: #800000;
+            --bg-black: #050505;
+            --card-bg: #0f0f0f;
+            --gold: #d4af37;
+            --gold-shine: #f9e077;
+            --text-grey: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* FIX 1: Enable Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-black);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: var(--dark-red); border-radius: 4px; }
+
+        /* --- Navigation (Glassmorphism) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--gold), var(--gold-shine), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- Hero Section --- */
+        /* FIX 2: Added ID hook for navigation offset */
+        #home {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            /* This stops the nav from covering the content when scrolled */
+            scroll-margin-top: 0px; 
+        }
+
+        /* FIX 3: Add scroll-margin to sections so they appear BELOW the fixed nav */
+        #menu, #order, #contact {
+            scroll-margin-top: 100px; /* Height of your nav + buffer */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, var(--dark-red) 0%, transparent 60%);
+            animation: pulseBg 10s infinite alternate;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        @keyframes pulseBg {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        .hero-content { text-align: center; z-index: 10; padding: 0 20px; }
+
+        .hero-subtitle {
+            font-size: 1rem; letter-spacing: 8px;
+            color: var(--gold); text-transform: uppercase;
+            margin-bottom: 20px; opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5.5rem; line-height: 1.1;
+            background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            margin-bottom: 30px; font-weight: 700;
+        }
+
+        .cta-btn {
+            display: inline-block; padding: 18px 50px;
+            background: transparent; color: var(--gold);
+            text-decoration: none; font-weight: 600;
+            letter-spacing: 2px; border: 1px solid var(--gold);
+            position: relative; overflow: hidden;
+            transition: all 0.4s ease; cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold); color: black;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-title {
+            font-family: 'Cinzel', serif; font-size: 3rem;
+            color: white; margin-bottom: 10px;
+        }
+        .section-line { width: 60px; height: 2px; background: var(--primary-red); margin: 0 auto; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* 3D Card */
+        .card-container { perspective: 1000px; }
+        
+        .menu-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 10px; padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative; transition: transform 0.1s;
+            transform-style: preserve-3d; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column;
+            justify-content: space-between; min-height: 350px;
+        }
+
+        .menu-card::before {
+            content: ''; position: absolute; top: 0; left: -150%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.5s; pointer-events: none;
+        }
+        
+        .card-container:hover .menu-card::before { left: 150%; }
+
+        .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .card-icon { font-size: 4rem; transform: translateZ(40px) scale(1.1); transition: transform 0.3s; }
+        .card-container:hover .card-icon { transform: translateZ(80px) scale(1.2); }
+
+        .menu-card h3 { font-family: 'Cinzel', serif; font-size: 1.6rem; color: white; margin-bottom: 15px; transform: translateZ(20px); }
+        .menu-card p { font-size: 0.9rem; color: #888; line-height: 1.6; margin-bottom: 30px; transform: translateZ(10px); }
+        
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        .price { font-size: 1.2rem; color: var(--gold); font-weight: 600; }
+        .spice-level { color: var(--primary-red); font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* --- ORDER FORM SECTION --- */
+        .order-section {
+            padding: 100px 20px;
+            background: radial-gradient(circle at bottom, #1a0505 0%, #000000 100%);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-card {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 60px; border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            width: 100%; max-width: 600px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 0, 0, 0.05);
+            position: relative; overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .form-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .form-header { text-align: center; margin-bottom: 40px; }
+        .form-header h2 {
+            font-family: 'Cinzel', serif; font-size: 2.5rem;
+            background: linear-gradient(to right, #fff, #999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .form-header p { color: #666; font-size: 0.9rem; letter-spacing: 1px; }
+
+        .input-group { margin-bottom: 30px; position: relative; }
+        .input-group label { display: block; margin-bottom: 10px; color: #888; font-size: 0.9rem; font-weight: 500; }
+        
+        .form-input, .form-select {
+            width: 100%; padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #333; border-radius: 8px;
+            color: white; font-family: 'Montserrat', sans-serif;
+            font-size: 1rem; transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none; border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+        
+        textarea.form-input { min-height: 120px; resize: vertical; }
+
+        .whatsapp-btn {
+            width: 100%; padding: 18px;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            border: none; border-radius: 8px;
+            color: white; font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem; font-weight: 700;
+            letter-spacing: 1px; cursor: pointer;
+            display: flex; align-items: center;
+            justify-content: center; gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 0; padding: 50px;
+            text-align: center; background: #090909;
+            border-top: 1px solid #222;
+        }
+        footer p { color: #444; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Animation Classes */
+        .fade-in { opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            nav { padding: 15px 20px; } .nav-links { display: none; }
+            .menu-section { padding: 50px 20px; }
+            .form-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">IMPERIAL WOK</div>
+        <div class="nav-links">
+            <!-- FIX: Corrected href links to match IDs below -->
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#order">Order Now</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <!-- FIX: Added id="home" -->
+    <section id="home">
+        <div class="hero-content fade-in">
+            <p class="hero-subtitle">Est. 2023</p>
+            <h1>THE ART OF<br>CHINESE CUISINE</h1>
+            <p style="color: #888; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                Experience the finest fusion of traditional recipes and modern luxury. Every bite tells a story.
+            </p>
+            <a href="#menu" class="cta-btn">EXPLORE MENU</a>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Signature Selection</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="menu-grid">
+            
+            <!-- Card 1 -->
+            <div class="card-container fade-in">
+                <div class="menu-card">
+                    <div>
+                        <div class="card-head">
+                            <span class="card-icon">🥟</span>
+                            <span class="price">12 $</span>
+                        </div>
+                        <h3>Royal Steamed Momos</h3>
+                        <p>Delicate hand-folded dumplings filled with spiced chicken, served with a side of crimson Szechuan sauce.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="spice-level">Spicy ●●○○</span>
+                        <span style="color:#444">Signature</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-container fade-in">
+                <div class="menu-card">
+                    <div>
+                        <div class="card-head">
+                            <span class="card-icon">🍜</span>
+                            <span class="price">15 $</span>
+                        </div>
+                        <h3>Dragon Lo Mein</h3>
+                        <p>Wok-charred noodles tossed in a secret dark sauce with bok choy, shiitake mushrooms, and truffle oil.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="spice-level">Spicy ●●●○</span>
+                        <span style="color:#444">Chef's Pick</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-container fade-in">
+                <div class="menu-card">
+                    <div>
+                        <div class="card-head">
+                            <span class="card-icon">🧆</span>
+                            <span class="price">11 $</span>
+                        </div>
+                        <h3>Golden Manchurian</h3>
+                        <p>Crispy vegetable balls immersed in a rich, tangy Manchurian reduction. A market classic redefined.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="spice-level">Spicy ●●●●</span>
+                        <span style="color:#444">Popular</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card-container fade-in">
+                <div class="menu-card">
+                    <div>
+                        <div class="card-head">
+                            <span class="card-icon">🍖</span>
+                            <span class="price">14 $</span>
+                        </div>
+                        <h3>Tubbkkie Crunch</h3>
+                        <p>An exclusive street delicacy. Crunchy, savory bites seasoned with fiery red pepper and exotic spices.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="spice-level">Spicy ●●○○</span>
+                        <span style="color:#444">Rare Find</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card-container fade-in">
+                <div class="menu-card">
+                    <div>
+                        <div class="card-head">
+                            <span class="card-icon">🍟</span>
+                            <span class="price">08 $</span>
+                        </div>
+                        <h3>Szechuan Potato Chips</h3>
+                        <p>Thinly sliced potatoes, double-fried for extra crunch, dusted with authentic Szechuan peppercorn salt.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="spice-level">Spicy ●●●○</span>
+                        <span style="color:#444">Side Dish</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card-container fade-in">
+                <div class="menu-card">
+                    <div>
+                        <div class="card-head">
+                            <span class="card-icon">🥡</span>
+                            <span class="price">10 $</span>
+                        </div>
+                        <h3>Silk Spring Rolls</h3>
+                        <p>Paper-thin wrappers encasing a savory mix of glass noodles and fresh vegetables. Served piping hot.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="spice-level">Spicy ●○○○</span>
+                        <span style="color:#444">Vegetarian</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER FORM SECTION -->
+    <section id="order" class="order-section">
+        <div class="form-card fade-in">
+            <div class="form-header">
+                <h2>PLACE ORDER</h2>
+                <p>Fill in the details below to order via WhatsApp</p>
+            </div>
+
+            <form id="whatsappOrderForm">
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="e.g. 9876543210" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Type of Request</label>
+                    <select id="requestType" class="form-select" required>
+                        <option value="New Order">New Order</option>
+                        <option value="Inquiry">General Inquiry</option>
+                        <option value="Bulk Order">Bulk Order / Catering</option>
+                        <option value="Feedback">Feedback</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Order Details / Message</label>
+                    <textarea id="message" class="form-input" placeholder="e.g. 1 Plate Momos, 2 Portions Manchurian..." required></textarea>
+                </div>
+
+                <button type="submit" class="whatsapp-btn">
+                    <span class="whatsapp-icon">💬</span>
+                    Send to WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>© 2023 Imperial Wok. All Rights Reserved. Crafted with Passion.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // --- 3D Tilt Effect on Cards ---
+        const cards = document.querySelectorAll('.menu-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xCenter = rect.width / 2;
+                const yCenter = rect.height / 2;
+                const rotateX = ((y - yCenter) / yCenter) * -10;
+                const rotateY = ((x - xCenter) / xCenter) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        // --- Scroll Fade-In Animation ---
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) { return; } 
+                else { entry.target.classList.add('visible'); appearOnScroll.unobserve(entry.target); }
+            });
+        }, appearOptions);
+        faders.forEach(fader => { appearOnScroll.observe(fader); });
+
+        // --- WhatsApp Order Logic ---
+        document.getElementById('whatsappOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const type = document.getElementById('requestType').value;
+            const message = document.getElementById('message').value;
+
+            // Construct WhatsApp Message
+            const text = `*New ${type}*%0A%0A` + 
+                         `*Name:* ${name}%0A` + 
+                         `*Phone:* ${phone}%0A` +
+                         `*Details:*%0A${message}`;
+
+            // Your WhatsApp Number (Country Code + Number)
+            const whatsappNumber = '919313519783';
+
+            // Create URL
+            const url = `https://wa.me/${whatsappNumber}?text=${text}`;
+
+            // Open WhatsApp
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
