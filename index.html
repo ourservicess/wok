@@ -3,554 +3,777 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imperial Wok - Premium Chinese Cuisine</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>NexusAI - Premium Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        /* --- Premium Global Setup --- */
+        /* --- CSS VARIABLES (THEMING) --- */
         :root {
-            --primary-red: #ff0e0e;
-            --dark-red: #800000;
-            --bg-black: #050505;
-            --card-bg: #0f0f0f;
-            --gold: #d4af37;
-            --gold-shine: #f9e077;
-            --text-grey: #cccccc;
+            /* Light Mode (Default) */
+            --bg-body: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-glass: rgba(255, 255, 255, 0.8);
+            
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            
+            --border-light: rgba(15, 23, 42, 0.08);
+            --border-card: #E2E8F0;
+
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            /* Brand Colors (Constant) */
+            --primary: #4F46E5;
+            --primary-dark: #4338ca;
+            --primary-gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            --accent-glow: rgba(99, 102, 241, 0.2);
+
+            --radius-xl: 20px;
+            --radius-pill: 50px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* Dark Mode Overrides */
+        body.dark-mode {
+            --bg-body: #0F172A; /* Deep Slate */
+            --bg-surface: #1E293B; /* Lighter Slate */
+            --bg-glass: rgba(15, 23, 42, 0.8);
+            
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-card: #334155;
+
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --accent-glow: rgba(99, 102, 241, 0.4);
         }
 
-        /* FIX 1: Enable Smooth Scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-black);
-            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
         }
 
-        /* --- Custom Scrollbar --- */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-black); }
-        ::-webkit-scrollbar-thumb { background: var(--dark-red); border-radius: 4px; }
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; font-family: inherit; }
 
-        /* --- Navigation (Glassmorphism) --- */
-        nav {
+        /* --- NAVIGATION --- */
+        .navbar {
             position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 25px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            top: 0; left: 0; width: 100%;
+            height: 80px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
             z-index: 100;
-            background: rgba(5, 5, 5, 0.7);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            transition: background 0.3s ease, border 0.3s ease;
         }
 
         .logo {
-            font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(to right, var(--gold), var(--gold-shine), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 3px;
+            font-weight: 800; font-size: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 40px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            transition: 0.3s;
-            position: relative;
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        
+        .nav-link {
+            font-weight: 500; font-size: 0.95rem;
+            color: var(--text-muted);
         }
+        .nav-link:hover { color: var(--primary); }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: width 0.3s;
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-main);
+            padding: 8px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s;
         }
+        .theme-toggle:hover { background: var(--border-light); }
+        .theme-toggle svg { width: 24px; height: 24px; }
 
-        .nav-links a:hover::after { width: 100%; }
+        .btn-nav {
+            background: var(--text-main);
+            color: var(--bg-body);
+            padding: 10px 24px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            margin-left: 20px;
+            transition: opacity 0.2s;
+        }
+        .btn-nav:hover { opacity: 0.9; }
 
-        /* --- Hero Section --- */
-        /* FIX 2: Added ID hook for navigation offset */
-        #home {
-            height: 100vh;
+        /* --- SECTION LAYOUT --- */
+        section {
+            padding: 100px 5%;
+            min-height: 80vh; /* Make sections substantial */
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            position: relative;
-            overflow: hidden;
-            /* This stops the nav from covering the content when scrolled */
-            scroll-margin-top: 0px; 
+            justify-content: center;
         }
 
-        /* FIX 3: Add scroll-margin to sections so they appear BELOW the fixed nav */
-        #menu, #order, #contact {
-            scroll-margin-top: 100px; /* Height of your nav + buffer */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 700px;
         }
+        .section-header h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: radial-gradient(circle, var(--dark-red) 0%, transparent 60%);
-            animation: pulseBg 10s infinite alternate;
-            opacity: 0.4;
-            z-index: -1;
+        /* --- HERO SECTION --- */
+        .hero-content { text-align: center; max-width: 900px; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px;
+            background: var(--accent-glow); color: var(--primary);
+            border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
         }
-
-        @keyframes pulseBg {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(20px, 20px); }
+        .hero-title {
+            font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 24px;
+            letter-spacing: -1.5px;
         }
-
-        .hero-content { text-align: center; z-index: 10; padding: 0 20px; }
-
-        .hero-subtitle {
-            font-size: 1rem; letter-spacing: 8px;
-            color: var(--gold); text-transform: uppercase;
-            margin-bottom: 20px; opacity: 0.9;
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-
-        .hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 5.5rem; line-height: 1.1;
-            background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            margin-bottom: 30px; font-weight: 700;
+        .hero-desc {
+            font-size: 1.25rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6;
         }
+        .hero-btns { display: flex; justify-content: center; gap: 20px; }
 
-        .cta-btn {
-            display: inline-block; padding: 18px 50px;
-            background: transparent; color: var(--gold);
-            text-decoration: none; font-weight: 600;
-            letter-spacing: 2px; border: 1px solid var(--gold);
-            position: relative; overflow: hidden;
-            transition: all 0.4s ease; cursor: pointer;
+        .btn-primary {
+            background: var(--primary-gradient); color: white;
+            padding: 16px 40px; border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 1rem;
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+            transition: transform 0.2s;
         }
+        .btn-primary:hover { transform: translateY(-2px); }
 
-        .cta-btn:hover {
-            background: var(--gold); color: black;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        .btn-secondary {
+            background: var(--bg-surface); color: var(--text-main);
+            border: 1px solid var(--border-card);
+            padding: 16px 40px; border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 1rem;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s;
         }
+        .btn-secondary:hover { transform: translateY(-2px); border-color: var(--primary); }
 
-        /* --- Menu Section --- */
-        .menu-section {
-            padding: 100px 50px;
-            max-width: 1400px;
-            margin: 0 auto;
+        /* --- FEATURES SECTION --- */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 100%; max-width: 1200px;
         }
-
-        .section-header { text-align: center; margin-bottom: 80px; }
-        .section-title {
-            font-family: 'Cinzel', serif; font-size: 3rem;
-            color: white; margin-bottom: 10px;
+        .feature-card {
+            background: var(--bg-surface); padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .section-line { width: 60px; height: 2px; background: var(--primary-red); margin: 0 auto; }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-float);
         }
-
-        /* 3D Card */
-        .card-container { perspective: 1000px; }
-        
-        .menu-card {
-            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
-            border-radius: 10px; padding: 40px 30px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            position: relative; transition: transform 0.1s;
-            transform-style: preserve-3d; overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-            display: flex; flex-direction: column;
-            justify-content: space-between; min-height: 350px;
+        .feature-icon {
+            width: 60px; height: 60px; background: var(--accent-glow);
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 24px; color: var(--primary);
         }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-muted); line-height: 1.6; }
 
-        .menu-card::before {
-            content: ''; position: absolute; top: 0; left: -150%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: 0.5s; pointer-events: none;
+        /* --- PRICING SECTION --- */
+        .pricing-grid {
+            display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; width: 100%; max-width: 1200px;
         }
-        
-        .card-container:hover .menu-card::before { left: 150%; }
-
-        .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .card-icon { font-size: 4rem; transform: translateZ(40px) scale(1.1); transition: transform 0.3s; }
-        .card-container:hover .card-icon { transform: translateZ(80px) scale(1.2); }
-
-        .menu-card h3 { font-family: 'Cinzel', serif; font-size: 1.6rem; color: white; margin-bottom: 15px; transform: translateZ(20px); }
-        .menu-card p { font-size: 0.9rem; color: #888; line-height: 1.6; margin-bottom: 30px; transform: translateZ(10px); }
-        
-        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
-        .price { font-size: 1.2rem; color: var(--gold); font-weight: 600; }
-        .spice-level { color: var(--primary-red); font-size: 0.8rem; letter-spacing: 1px; }
-
-        /* --- ORDER FORM SECTION --- */
-        .order-section {
-            padding: 100px 20px;
-            background: radial-gradient(circle at bottom, #1a0505 0%, #000000 100%);
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh;
+        .pricing-card {
+            background: var(--bg-surface); padding: 40px;
+            border-radius: var(--radius-xl); border: 1px solid var(--border-card);
+            width: 350px; display: flex; flex-direction: column; position: relative;
+            transition: transform 0.3s;
         }
+        .pricing-card:hover { transform: translateY(-5px); }
 
-        .form-card {
-            background: rgba(20, 20, 20, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 60px; border-radius: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            width: 100%; max-width: 600px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 0, 0, 0.05);
-            position: relative; overflow: hidden;
-            transition: transform 0.3s ease;
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: scale(1.05); z-index: 10;
         }
-
-        .form-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        .popular-tag {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--primary-gradient); color: white;
+            padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
         }
+        .price { font-size: 3rem; font-weight: 800; margin: 20px 0; color: var(--text-main); }
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .features-list { margin: 30px 0; flex: 1; }
+        .features-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+        .check-icon { color: var(--primary); font-weight: bold; }
 
-        .form-header { text-align: center; margin-bottom: 40px; }
-        .form-header h2 {
-            font-family: 'Cinzel', serif; font-size: 2.5rem;
-            background: linear-gradient(to right, #fff, #999);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+        /* --- CONTACT SECTION --- */
+        .contact-wrapper {
+            background: var(--bg-surface); padding: 40px;
+            border-radius: var(--radius-xl); border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-soft); width: 100%; max-width: 600px;
         }
-        .form-header p { color: #666; font-size: 0.9rem; letter-spacing: 1px; }
-
-        .input-group { margin-bottom: 30px; position: relative; }
-        .input-group label { display: block; margin-bottom: 10px; color: #888; font-size: 0.9rem; font-weight: 500; }
-        
-        .form-input, .form-select {
-            width: 100%; padding: 15px 20px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid #333; border-radius: 8px;
-            color: white; font-family: 'Montserrat', sans-serif;
-            font-size: 1rem; transition: all 0.3s ease;
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; color: var(--text-main); }
+        .form-control {
+            width: 100%; padding: 12px 16px; border-radius: 12px;
+            border: 1px solid var(--border-card);
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit; outline: none; transition: 0.2s;
         }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--accent-glow); }
 
-        .form-input:focus, .form-select:focus {
-            outline: none; border-color: var(--gold);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
-        }
-        
-        textarea.form-input { min-height: 120px; resize: vertical; }
-
-        .whatsapp-btn {
-            width: 100%; padding: 18px;
-            background: linear-gradient(45deg, #25D366, #128C7E);
-            border: none; border-radius: 8px;
-            color: white; font-family: 'Montserrat', sans-serif;
-            font-size: 1.1rem; font-weight: 700;
-            letter-spacing: 1px; cursor: pointer;
-            display: flex; align-items: center;
-            justify-content: center; gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
-        }
-
-        .whatsapp-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
-        }
-
-        /* --- Footer --- */
+        /* --- FOOTER --- */
         footer {
-            margin-top: 0; padding: 50px;
-            text-align: center; background: #090909;
-            border-top: 1px solid #222;
+            background: var(--bg-surface); border-top: 1px solid var(--border-card);
+            padding: 40px 5%; text-align: center;
+            color: var(--text-muted); font-size: 0.9rem;
         }
-        footer p { color: #444; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; }
 
-        /* Animation Classes */
-        .fade-in { opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        /* --- CHATBOT WIDGET (THEME AWARE) --- */
+        .chat-launcher {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 64px; height: 64px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.4);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            z-index: 1000; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .chat-launcher:hover { transform: scale(1.1); }
+        .icon-close { display: none; }
+        .chat-launcher.active .icon-chat { display: none; }
+        .chat-launcher.active .icon-close { display: block; animation: spinIn 0.3s ease; }
+        @keyframes spinIn { from { transform: rotate(-90deg); } to { transform: rotate(0); } }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
-            nav { padding: 15px 20px; } .nav-links { display: none; }
-            .menu-section { padding: 50px 20px; }
-            .form-card { padding: 30px; }
+        .chat-window {
+            position: fixed; bottom: 110px; right: 30px;
+            width: 380px; height: 600px; max-height: calc(100vh - 120px);
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-float);
+            display: flex; flex-direction: column; z-index: 999;
+            opacity: 0; pointer-events: none;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+        }
+        .chat-window.open { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+
+        /* Chat Header (Always Gradient) */
+        .chat-header {
+            padding: 20px; background: var(--primary-gradient); color: white;
+            display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+        }
+        .agent-info { display: flex; align-items: center; gap: 12px; }
+        .agent-avatar {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; position: relative; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3);
+        }
+        .agent-status { position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #4ade80; border-radius: 50%; border: 2px solid #4F46E5; }
+        
+        /* Chat Body (Theme Aware) */
+        .chat-body {
+            flex: 1; padding: 20px; overflow-y: auto;
+            background: var(--bg-body);
+            display: flex; flex-direction: column; gap: 15px;
+            transition: background 0.3s;
+        }
+        .chat-body::-webkit-scrollbar { width: 5px; }
+        .chat-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Messages (Theme Aware) */
+        .message {
+            max-width: 85%; padding: 12px 16px; font-size: 0.95rem; line-height: 1.5;
+            position: relative; animation: slideUp 0.3s ease forwards;
+            opacity: 0; transform: translateY(10px);
+        }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+        .message.bot {
+            align-self: flex-start; background: var(--bg-surface);
+            color: var(--text-main); border: 1px solid var(--border-card);
+            border-radius: 18px 18px 18px 4px; box-shadow: var(--shadow-soft);
+        }
+        .message.user {
+            align-self: flex-end; background: var(--primary-gradient); color: white;
+            border-radius: 18px 18px 4px 18px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        .message-time { font-size: 0.7rem; margin-top: 4px; display: block; text-align: right; opacity: 0.7; }
+
+        /* Input Area (Theme Aware) */
+        .chat-footer {
+            padding: 15px; background: var(--bg-surface);
+            border-top: 1px solid var(--border-card);
+            display: flex; align-items: center; gap: 10px;
+            transition: background 0.3s;
+        }
+        #chat-input {
+            width: 100%; padding: 12px 40px 12px 16px;
+            border: 1px solid var(--border-card);
+            border-radius: 25px; font-family: inherit; font-size: 0.95rem;
+            background: var(--bg-body); color: var(--text-main);
+            outline: none; transition: 0.2s;
+        }
+        #chat-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+        .typing-indicator { display: none; align-self: flex-start; background: var(--bg-surface); padding: 12px 16px; border-radius: 18px; border: 1px solid var(--border-card); margin-bottom: 10px; width: fit-content; }
+        .typing-dots { display: flex; gap: 4px; }
+        .dot { width: 8px; height: 8px; background: #94a3b8; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+        .dot:nth-child(1) { animation-delay: -0.32s; } .dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        .quick-replies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+        .chip { background: var(--bg-surface); border: 1px solid var(--border-card); color: var(--primary); padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; font-weight: 500; }
+        .chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .send-btn { background: var(--primary); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+        .send-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .send-btn:disabled { background: var(--text-muted); cursor: not-allowed; }
+
+        .menu-toggle{
+            display:none;
+            background:none;
+            border:none;
+            font-size:28px;
+            color:var(--text-main);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width:768px){
+
+            .navbar{
+                padding:15px 20px;
+                height:auto;
+                flex-wrap:wrap;
+            }
+
+            .menu-toggle{
+                display:block;
+            }
+
+            nav{
+                width:100%;
+                order:3;
+            }
+
+            .nav-links{
+                display:none;
+                flex-direction:column;
+                width:100%;
+                padding:20px 0;
+                gap:20px;
+            }
+
+            .nav-links.active{
+                display:flex;
+            }
+
+            .btn-nav{
+                display:none;
+            }
+
+            section{
+                padding:80px 20px;
+                min-height:auto;
+            }
+
+            .hero-title{
+                font-size:2.2rem;
+            }
+
+            .hero-desc{
+                font-size:1rem;
+            }
+
+            .hero-btns{
+                flex-direction:column;
+            }
+
+            .hero-btns button{
+                width:100%;
+            }
+
+            .section-header h2{
+                font-size:2rem;
+            }
+
+            .features-grid{
+                grid-template-columns:1fr;
+            }
+
+            .pricing-grid{
+                flex-direction:column;
+                align-items:center;
+            }
+
+            .pricing-card{
+                width:100%;
+                max-width:400px;
+            }
+
+            .pricing-card.popular{
+                transform:none;
+            }
+
+            .chat-window{
+                width:100%;
+                height:100vh;
+                max-height:100vh;
+                right:0;
+                bottom:0;
+                border-radius:0;
+            }
         }
     </style>
 </head>
-<body>
+<body class="">
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">IMPERIAL WOK</div>
-        <div class="nav-links">
-            <!-- FIX: Corrected href links to match IDs below -->
-            <a href="#home">Home</a>
-            <a href="#menu">Menu</a>
-            <a href="#order">Order Now</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="logo">NexusAI</div>
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <!-- Sun Icon (Light Mode Default) -->
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <button class="btn-nav">Get Started</button>
+    </header>
 
-    <!-- Hero -->
-    <!-- FIX: Added id="home" -->
-    <section id="home">
-        <div class="hero-content fade-in">
-            <p class="hero-subtitle">Est. 2023</p>
-            <h1>THE ART OF<br>CHINESE CUISINE</h1>
-            <p style="color: #888; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;">
-                Experience the finest fusion of traditional recipes and modern luxury. Every bite tells a story.
-            </p>
-            <a href="#menu" class="cta-btn">EXPLORE MENU</a>
-        </div>
-    </section>
-
-    <!-- Menu -->
-    <section id="menu" class="menu-section">
-        <div class="section-header fade-in">
-            <h2 class="section-title">Signature Selection</h2>
-            <div class="section-line"></div>
-        </div>
-
-        <div class="menu-grid">
-            
-            <!-- Card 1 -->
-            <div class="card-container fade-in">
-                <div class="menu-card">
-                    <div>
-                        <div class="card-head">
-                            <span class="card-icon">🥟</span>
-                            <span class="price">12 $</span>
-                        </div>
-                        <h3>Royal Steamed Momos</h3>
-                        <p>Delicate hand-folded dumplings filled with spiced chicken, served with a side of crimson Szechuan sauce.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="spice-level">Spicy ●●○○</span>
-                        <span style="color:#444">Signature</span>
-                    </div>
+    <main>
+        <!-- === HOME / HERO === -->
+        <section id="home">
+            <div class="hero-content">
+                <div class="hero-badge">New: GPT-4 Integration</div>
+                <h1 class="hero-title">Elevate your business with <br> <span class="gradient-text">Intelligent AI</span></h1>
+                <p class="hero-desc">Automate support, analyze data, and engage customers in real-time with our premium AI platform.</p>
+                <div class="hero-btns">
+                    <button class="btn-primary" onclick="document.querySelector('.chat-launcher').click()">Try Demo</button>
+                    <button class="btn-secondary">Learn More</button>
                 </div>
             </div>
+        </section>
 
-            <!-- Card 2 -->
-            <div class="card-container fade-in">
-                <div class="menu-card">
-                    <div>
-                        <div class="card-head">
-                            <span class="card-icon">🍜</span>
-                            <span class="price">15 $</span>
-                        </div>
-                        <h3>Dragon Lo Mein</h3>
-                        <p>Wok-charred noodles tossed in a secret dark sauce with bok choy, shiitake mushrooms, and truffle oil.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="spice-level">Spicy ●●●○</span>
-                        <span style="color:#444">Chef's Pick</span>
-                    </div>
+        <!-- === FEATURES === -->
+        <section id="features">
+            <div class="section-header">
+                <h2>Why Choose Nexus?</h2>
+                <p>Everything you need to scale your operations securely and efficiently.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Responses in under 200ms. Our global edge network ensures your customers never wait.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>End-to-end encryption and SOC2 compliance keep your data safe and secure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Deep Learning</h3>
+                    <p>The bot learns from every interaction to provide more accurate answers over time.</p>
                 </div>
             </div>
+        </section>
 
-            <!-- Card 3 -->
-            <div class="card-container fade-in">
-                <div class="menu-card">
-                    <div>
-                        <div class="card-head">
-                            <span class="card-icon">🧆</span>
-                            <span class="price">11 $</span>
-                        </div>
-                        <h3>Golden Manchurian</h3>
-                        <p>Crispy vegetable balls immersed in a rich, tangy Manchurian reduction. A market classic redefined.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="spice-level">Spicy ●●●●</span>
-                        <span style="color:#444">Popular</span>
-                    </div>
+        <!-- === PRICING === -->
+        <section id="pricing">
+            <div class="section-header">
+                <h2>Simple Pricing</h2>
+                <p>No hidden fees. Cancel anytime.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$0<span>/mo</span></div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✓</span> 1,000 Messages</li>
+                        <li><span class="check-icon">✓</span> Basic Analytics</li>
+                        <li><span class="check-icon">✓</span> Email Support</li>
+                    </ul>
+                    <button class="btn-secondary" style="width:100%">Start Free</button>
+                </div>
+                <!-- Pro -->
+                <div class="pricing-card popular">
+                    <div class="popular-tag">Most Popular</div>
+                    <h3>Pro</h3>
+                    <div class="price">$49<span>/mo</span></div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✓</span> 50,000 Messages</li>
+                        <li><span class="check-icon">✓</span> Advanced AI Training</li>
+                        <li><span class="check-icon">✓</span> Priority Support</li>
+                        <li><span class="check-icon">✓</span> API Access</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%">Get Started</button>
+                </div>
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$199<span>/mo</span></div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✓</span> Unlimited Messages</li>
+                        <li><span class="check-icon">✓</span> Dedicated Manager</li>
+                        <li><span class="check-icon">✓</span> Custom Integrations</li>
+                    </ul>
+                    <button class="btn-secondary" style="width:100%">Contact Sales</button>
                 </div>
             </div>
+        </section>
 
-            <!-- Card 4 -->
-            <div class="card-container fade-in">
-                <div class="menu-card">
-                    <div>
-                        <div class="card-head">
-                            <span class="card-icon">🍖</span>
-                            <span class="price">14 $</span>
-                        </div>
-                        <h3>Tubbkkie Crunch</h3>
-                        <p>An exclusive street delicacy. Crunchy, savory bites seasoned with fiery red pepper and exotic spices.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="spice-level">Spicy ●●○○</span>
-                        <span style="color:#444">Rare Find</span>
-                    </div>
-                </div>
+        <!-- === CONTACT === -->
+        <section id="contact">
+            <div class="section-header">
+                <h2>Get in Touch</h2>
+                <p>We'd love to hear from you.</p>
             </div>
-
-            <!-- Card 5 -->
-            <div class="card-container fade-in">
-                <div class="menu-card">
-                    <div>
-                        <div class="card-head">
-                            <span class="card-icon">🍟</span>
-                            <span class="price">08 $</span>
-                        </div>
-                        <h3>Szechuan Potato Chips</h3>
-                        <p>Thinly sliced potatoes, double-fried for extra crunch, dusted with authentic Szechuan peppercorn salt.</p>
+            <div class="contact-wrapper">
+                <form onsubmit="event.preventDefault(); alert('Message sent!');">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
                     </div>
-                    <div class="card-footer">
-                        <span class="spice-level">Spicy ●●●○</span>
-                        <span style="color:#444">Side Dish</span>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" placeholder="john@example.com" required>
                     </div>
-                </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea class="form-control" rows="5" placeholder="How can we help?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%">Send Message</button>
+                </form>
             </div>
+        </section>
+    </main>
 
-            <!-- Card 6 -->
-            <div class="card-container fade-in">
-                <div class="menu-card">
-                    <div>
-                        <div class="card-head">
-                            <span class="card-icon">🥡</span>
-                            <span class="price">10 $</span>
-                        </div>
-                        <h3>Silk Spring Rolls</h3>
-                        <p>Paper-thin wrappers encasing a savory mix of glass noodles and fresh vegetables. Served piping hot.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="spice-level">Spicy ●○○○</span>
-                        <span style="color:#444">Vegetarian</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ORDER FORM SECTION -->
-    <section id="order" class="order-section">
-        <div class="form-card fade-in">
-            <div class="form-header">
-                <h2>PLACE ORDER</h2>
-                <p>Fill in the details below to order via WhatsApp</p>
-            </div>
-
-            <form id="whatsappOrderForm">
-                <div class="input-group">
-                    <label>Your Name</label>
-                    <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Contact Number</label>
-                    <input type="tel" id="phone" class="form-input" placeholder="e.g. 9876543210" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Type of Request</label>
-                    <select id="requestType" class="form-select" required>
-                        <option value="New Order">New Order</option>
-                        <option value="Inquiry">General Inquiry</option>
-                        <option value="Bulk Order">Bulk Order / Catering</option>
-                        <option value="Feedback">Feedback</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Order Details / Message</label>
-                    <textarea id="message" class="form-input" placeholder="e.g. 1 Plate Momos, 2 Portions Manchurian..." required></textarea>
-                </div>
-
-                <button type="submit" class="whatsapp-btn">
-                    <span class="whatsapp-icon">💬</span>
-                    Send to WhatsApp
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact">
-        <p>© 2023 Imperial Wok. All Rights Reserved. Crafted with Passion.</p>
+    <footer>
+        <p>&copy; 2023 NexusAI Inc. All rights reserved.</p>
     </footer>
 
-    <!-- JavaScript -->
+    <!-- CHATBOT -->
+    <div class="chat-launcher" id="chat-launcher">
+        <svg class="icon-chat" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <svg class="icon-close" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </div>
+
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <div class="agent-info">
+                <div class="agent-avatar">🤖<div class="agent-status"></div></div>
+                <div class="agent-text">
+                    <h3>Nexus Assistant</h3>
+                    <p>Online | Ready to help</p>
+                </div>
+            </div>
+            <button id="minimize-btn" style="background:none; border:none; color:white; opacity:0.8;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <div class="input-wrapper">
+                <input type="text" id="chat-input" placeholder="Ask about pricing..." autocomplete="off">
+            </div>
+            <button class="send-btn" id="send-btn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
     <script>
-        // --- 3D Tilt Effect on Cards ---
-        const cards = document.querySelectorAll('.menu-card');
+        /* --- THEME TOGGLE LOGIC --- */
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+        // Icons
+        const sunIcon = `<svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        const moonIcon = `<svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
-        cards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const xCenter = rect.width / 2;
-                const yCenter = rect.height / 2;
-                const rotateX = ((y - yCenter) / yCenter) * -10;
-                const rotateY = ((x - xCenter) / xCenter) * 10;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-            });
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggleBtn.innerHTML = isDark ? moonIcon : sunIcon;
         });
 
-        // --- Scroll Fade-In Animation ---
-        const faders = document.querySelectorAll('.fade-in');
-        const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
-        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) { return; } 
-                else { entry.target.classList.add('visible'); appearOnScroll.unobserve(entry.target); }
+        /* --- CHATBOT LOGIC --- */
+        const launcher = document.getElementById('chat-launcher');
+        const chatWindow = document.getElementById('chat-window');
+        const minimizeBtn = document.getElementById('minimize-btn');
+        const chatBody = document.getElementById('chat-body');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        let isOpen = false;
+
+        // Bot Responses
+        const botResponses = {
+            'pricing': "We offer a free Starter plan and a Pro plan at $49/mo. The Pro plan includes 50k messages and API access.",
+            'features': "Our key features include lightning-fast response times (<200ms), SOC2 security, and deep learning capabilities.",
+            'contact': "You can reach our sales team at sales@nexusai.com or fill out the form on this page.",
+            'hello': "Hi there! How can I help you explore NexusAI?",
+            'default': "I can help with pricing, features, or contact info. What would you like to know?"
+        };
+
+        const quickRepliesMap = {
+            'pricing': ['View Plans', 'Contact Sales'],
+            'features': ['Security', 'Integrations'],
+            'default': ['Pricing', 'Features', 'Contact Us']
+        };
+
+        function toggleChat() {
+            isOpen = !isOpen;
+            if (isOpen) {
+                chatWindow.classList.add('open');
+                launcher.classList.add('active');
+                // Initial Greeting if empty
+                if (chatBody.children.length <= 1) {
+                    setTimeout(() => {
+                        sendMessage("Hello! Welcome to NexusAI. How can I assist you today?", 'bot');
+                        showQuickReplies('default');
+                    }, 600);
+                }
+                setTimeout(() => chatInput.focus(), 400);
+            } else {
+                chatWindow.classList.remove('open');
+                launcher.classList.remove('active');
+            }
+        }
+
+        function sendMessage(text, sender = 'user') {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.innerText = text;
+            
+            // Time
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'message-time';
+            const now = new Date();
+            timeSpan.textContent = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+            msgDiv.appendChild(timeSpan);
+
+            chatBody.insertBefore(msgDiv, typingIndicator);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function showQuickReplies(key) {
+            removeQuickReplies();
+            const replies = quickRepliesMap[key] || quickRepliesMap['default'];
+            const chipsContainer = document.createElement('div');
+            chipsContainer.className = 'quick-replies';
+            chipsContainer.id = 'active-chips';
+
+            replies.forEach(reply => {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                chip.textContent = reply;
+                chip.onclick = () => handleQuickReply(reply);
+                chipsContainer.appendChild(chip);
             });
-        }, appearOptions);
-        faders.forEach(fader => { appearOnScroll.observe(fader); });
 
-        // --- WhatsApp Order Logic ---
-        document.getElementById('whatsappOrderForm').addEventListener('submit', function(e) {
-            e.preventDefault(); 
+            chatBody.insertBefore(chipsContainer, typingIndicator);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
 
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const type = document.getElementById('requestType').value;
-            const message = document.getElementById('message').value;
+        function removeQuickReplies() {
+            const old = document.getElementById('active-chips');
+            if (old) old.remove();
+        }
 
-            // Construct WhatsApp Message
-            const text = `*New ${type}*%0A%0A` + 
-                         `*Name:* ${name}%0A` + 
-                         `*Phone:* ${phone}%0A` +
-                         `*Details:*%0A${message}`;
+        function botReply(text) {
+            typingIndicator.style.display = 'block';
+            chatBody.scrollTop = chatBody.scrollHeight;
+            chatInput.disabled = true;
+            sendBtn.disabled = true;
 
-            // Your WhatsApp Number (Country Code + Number)
-            const whatsappNumber = '919313519783';
+            const delay = 1000 + Math.random() * 800;
 
-            // Create URL
-            const url = `https://wa.me/${whatsappNumber}?text=${text}`;
+            setTimeout(() => {
+                let lower = text.toLowerCase();
+                let response = botResponses['default'];
+                let key = 'default';
 
-            // Open WhatsApp
-            window.open(url, '_blank');
+                if (lower.includes('price') || lower.includes('cost') || lower.includes('plan')) { response = botResponses['pricing']; key = 'pricing'; }
+                else if (lower.includes('feature') || lower.includes('security')) { response = botResponses['features']; key = 'features'; }
+                else if (lower.includes('contact') || lower.includes('email')) { response = botResponses['contact']; key = 'default'; }
+                else if (lower.includes('hello') || lower.includes('hi')) { response = botResponses['hello']; key = 'default'; }
+
+                typingIndicator.style.display = 'none';
+                chatInput.disabled = false;
+                chatInput.focus();
+                
+                sendMessage(response, 'bot');
+                if (key !== 'default') showQuickReplies(key);
+            }, delay);
+        }
+
+        function handleQuickReply(text) {
+            sendMessage(text, 'user');
+            chatInput.value = '';
+            botReply(text);
+        }
+
+        function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            sendMessage(text, 'user');
+            chatInput.value = '';
+            botReply(text);
+        }
+
+        // Event Listeners
+        launcher.addEventListener('click', toggleChat);
+        minimizeBtn.addEventListener('click', toggleChat);
+        chatInput.addEventListener('input', () => sendBtn.disabled = !chatInput.value.trim());
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
+        sendBtn.addEventListener('click', handleSend);
+
+        const menuToggle=document.getElementById('menu-toggle');
+        const navLinks=document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click',()=>{
+            navLinks.classList.toggle('active');
         });
+
     </script>
 </body>
 </html>
